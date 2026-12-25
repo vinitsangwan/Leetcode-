@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int countSubarrays(vector<int>& nums) {
+        int n=nums.size();
+        unordered_map<int,int>hash;
+        int ct=0;
+        for(int i=0;i<n;i++){
+           if(hash[nums[i]]>0) {
+            ct++;
+            }
+           else{
+            hash[nums[i]]=1;
+            }
+        }       
+        return ct;
+    }
+};
